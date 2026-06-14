@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yana — Engineer & Builder | ngontech</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Senior engineer (Salesforce + Agentic AI) who builds automation, content systems, and developer tools. 10+ years across enterprise architecture, AI agent workflows, and multi-platform content growth.">
+<meta name="author" content="Yana">
+<meta name="robots" content="index, follow">
+
+<!-- OG / Social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yana — Engineer & Builder | ngontech">
+<meta property="og:description" content="Senior engineer who builds AI agents, IoT systems, and multi-platform content engines. 10+ years in production.">
+<meta property="og:url" content="https://yanaistere.github.io">
+<meta property="og:image" content="https://raw.githubusercontent.com/yanaistere/yanaistere/main/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yanaistere">
+<meta name="twitter:title" content="Yana — Engineer & Builder | ngontech">
+<meta name="twitter:description" content="Senior engineer (Salesforce + Agentic AI). Building ngontech — production engineering journal.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/yanaistere/yanaistere/main/social-card.png">
+
+<!-- Favicon: inline SVG as data URI -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0b'/><text x='50%25' y='55%25' font-size='18' text-anchor='middle' dominant-baseline='middle' font-family='monospace' fill='%2338bdf8'>ng</text></svg>">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg-elevated: #141415;
+    --bg-card: #18181b;
+    --bg-card-hover: #1e1e22;
+    --border: #27272a;
+    --border-subtle: #1e1e22;
+    --text: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #38bdf8;
+    --accent-dim: #0c4a6e;
+    --accent-glow: rgba(56, 189, 248, 0.08);
+    --green: #4ade80;
+    --orange: #fb923c;
+    --red: #f87171;
+    --purple: #c084fc;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10, 10, 11, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--bg-card);
+  }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: var(--bg) !important;
+    font-weight: 600 !important;
+    padding: 8px 20px !important;
+  }
+
+  .nav-cta:hover {
+    opacity: 0.9 !important;
+    background: var(--accent) !important;
+  }
+
+  /* ─── CONTAINER ─── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    padding-top: 160px;
+    padding-bottom: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .hero h1 .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 20px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { border-color: var(--text-muted); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    margin-bottom: 48px;
+  }
+
+  .section-tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-top: 12px;
+    max-width: 500px;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects {
+    padding: 100px 0;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+  }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .project-icon.blue { background: rgba(56, 189, 248, 0.1); }
+  .project-icon.green { background: rgba(74, 222, 128, 0.1); }
+  .project-icon.purple { background: rgba(192, 132, 252, 0.1); }
+  .project-icon.orange { background: rgba(251, 146, 60, 0.1); }
+  .project-icon.red { background: rgba(248, 113, 113, 0.1); }
+
+  .project-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .project-card:hover .project-arrow {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .project-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .project-tagline {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stack-tag {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills {
+    padding: 100px 0;
+  }
+
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .skill-group-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .skill-dot.blue { background: var(--accent); }
+  .skill-dot.green { background: var(--green); }
+  .skill-dot.purple { background: var(--purple); }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 100px 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-text strong {
+    color: var(--text);
+  }
+
+  .about-highlights {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .highlight-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .highlight-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .highlight-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-glow);
+    border: 1px solid var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .highlight-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .highlight-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    padding: 100px 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .contact-handle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ─── CONTENT STREAMS ─── */
+  .streams {
+    margin-top: 32px;
+  }
+
+  .stream-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .stream-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .stream-item .tag {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 140px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  /* ─── MOBILE HAMBURGER ─── */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-secondary);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 11, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 16px 24px 24px;
+    z-index: 99;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--text); background: var(--bg-card); }
+  .mobile-menu .nav-cta {
+    background: var(--accent) !important;
+    color: var(--bg) !important;
+    font-weight: 600 !important;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .skill-groups { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+    .hero h1 { font-size: 40px; }
+    .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">nge<span>on</span>tech</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for consulting & collabs
+    </div>
+    <h1>Engineer & builder. <br><span class="accent">Docs real production.</span></h1>
+    <p class="hero-sub">
+      Senior engineer (Salesforce + Agentic AI) who builds automation, content systems, and developer tools. 10+ years across enterprise architecture, AI agent workflows, and multi-platform content growth.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-label">Experience</div>
+        <div class="stat-value">10+ yrs</div>
+      </div>
+      <div>
+        <div class="stat-label">Projects</div>
+        <div class="stat-value">5+</div>
+      </div>
+      <div>
+        <div class="stat-label">Stack</div>
+        <div class="stat-value">Python / AI / IoT</div>
+      </div>
+      <div>
+        <div class="stat-label">Based in</div>
+        <div class="stat-value">Indonesia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">What I've Built</div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-desc">Production systems, not demos. Every project runs in the real world.</p>
+    </div>
+    <div class="project-grid">
+
+      <!-- AYPartner — featured -->
+      <div class="project-card featured">
+        <div class="project-header">
+          <div class="project-icon blue">⚡</div>
+          <div class="project-arrow">→</div>
+        </div>
+        <div class="project-name">AYPartner — Multi-Topic Telegram Bot</div>
+        <div class="project-tagline">AI-powered personal assistant running on a 16GB server with Notion integration. Multi-agent routing per topic, OCR receipt scanning, server automation, and multi-platform delivery.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Hermes Agent</span>
+          <span class="stack-tag">Notion API</span>
+          <span class="stack-tag">Tesseract OCR</span>
+          <span class="stack-tag">systemd</span>
+          <span class="stack-tag">Nginx</span>
+        </div>
+      </div>
+
+      <!-- AgentSpend -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon green">🧠</div>
+          <div class="project-arrow">→</div>
+        </div>
+        <div class="project-name">AgentSpend — AI Cost Monitor</div>
+        <div class="project-tagline">Real-time AI agent cost tracking with physical ESP32 display + NeoPixel LED ring that visualizes budget thresholds.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">ESP32</span>
+          <span class="stack-tag">WebSocket</span>
+        </div>
+      </div>
+
+      <!-- Hermes Personas -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon purple">🤖</div>
+          <div class="project-arrow">→</div>
+        </div>
+        <div class="project-name">Hermes Personas — Board of Directors</div>
+        <div class="project-tagline">Three specialised AI agents (CTO / CFO / CMO) running as autonomous systemd services with cross-session learning.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Hermes Agent</span>
+          <span class="stack-tag">systemd</span>
+          <span class="stack-tag">SQLite</span>
+          <span class="stack-tag">9router</span>
+        </div>
+      </div>
+
+      <!-- taste-skill -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon orange">🎨</div>
+          <div class="project-arrow">→</div>
+        </div>
+        <div class="project-name">taste-skill — Front-End Agent Upgrade</div>
+        <div class="project-tagline">One skill command that transformed AI-generated UI from functional to designed — intentional spacing, hover states, design-aware output.</div>
+        <div class="project-stack">
+          <span class="stack-tag">taste-skill</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Tailwind</span>
+        </div>
+      </div>
+
+      <!-- ngontech — featured -->
+      <div class="project-card featured">
+        <div class="project-header">
+          <div class="project-icon red">📊</div>
+          <div class="project-arrow">→</div>
+        </div>
+        <div class="project-name">ngontech — Multi-Platform Content Engine</div>
+        <div class="project-tagline">Personal tech journal with platform-native content framework. One topic, multiple calibrated outputs across X, LinkedIn, TikTok, YouTube, and Medium. Four content pillars: Build, Break, Kulik, Data.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Twitter/X</span>
+          <span class="stack-tag">LinkedIn</span>
+          <span class="stack-tag">TikTok</span>
+          <span class="stack-tag">YouTube</span>
+          <span class="stack-tag">Medium</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Capabilities</div>
+      <h2 class="section-title">Skills & Stack</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div class="skill-group-title">Engineering</div>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-dot blue"></span> Agentic AI — Hermes Agent, multi-agent systems</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> Salesforce — 10+ years, Apex, LWC</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> LLM Routing — 9router, cost-aware routing</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> Python — automation, FastAPI, data pipelines</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> Infrastructure — Linux, Docker, Nginx, systemd</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> IoT — ESP32, Raspberry Pi, edge computing</li>
+          <li class="skill-item"><span class="skill-dot blue"></span> Front-End — React, Tailwind</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Growth & Content</div>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-dot green"></span> Content Strategy — multi-platform frameworks</li>
+          <li class="skill-item"><span class="skill-dot green"></span> Copywriting — platform-native, bilingual</li>
+          <li class="skill-item"><span class="skill-dot green"></span> Personal Branding — zero-to-audience systems</li>
+          <li class="skill-item"><span class="skill-dot green"></span> Growth Tactics — organic, conversion-focused</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Technologies</div>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-dot purple"></span> Python / FastAPI</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> SQLite / Postgres</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> Docker / Nginx / systemd</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> Claude / GPT-4 / DeepSeek / Ollama</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> Salesforce (Apex / LWC)</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> ESP32 / Arduino</li>
+          <li class="skill-item"><span class="skill-dot purple"></span> Git / Linux / WebSocket</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Background</div>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a senior engineer who spent <strong>10+ years in the trenches</strong> — from Salesforce enterprise architecture to building AI agent systems that actually ship. I don't do theory. I build things, break them, document the mess, and share what I learn along the way.
+        </p>
+        <p>
+          That's what <strong>ngontech</strong> is — my personal tech journal. Raw documentation of production failures, AI experiments, automation workflows, and the actual tools I use. No fluff, no "learn to code in 30 days," no guru schtick.
+        </p>
+        <p>
+          Currently based in Indonesia, building at the intersection of <strong>Agentic AI, IoT, and developer productivity</strong>. I write in both Indonesian and English — code is my primary language.
+        </p>
+        <p>
+          The goal: make complex tech accessible by showing the real process, not the polished result.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">⚡</div>
+          <div>
+            <div class="highlight-title">AYPartner</div>
+            <div class="highlight-desc">Multi-topic Telegram assistant with finance tracking, content creation, and deep research</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🧠</div>
+          <div>
+            <div class="highlight-title">AgentSpend</div>
+            <div class="highlight-desc">Real-time AI cost monitoring with IoT hardware display</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🤖</div>
+          <div>
+            <div class="highlight-title">Hermes Personas</div>
+            <div class="highlight-desc">Personal board of directors — CTO, CFO, CMO agents</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">📊</div>
+          <div>
+            <div class="highlight-title">ngontech</div>
+            <div class="highlight-desc">Multi-platform content engine across 5 channels</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Connect</div>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-desc">Open for consulting, content collabs, and partnerships.</p>
+    </div>
+    <div class="contact-grid">
+      <a href="https://linkedin.com/in/yanaistere" class="contact-card">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-handle">linkedin.com/in/yanaistere</div>
+        </div>
+      </a>
+      <a href="https://twitter.com/yanaistere" class="contact-card">
+        <div class="contact-icon">🐦</div>
+        <div>
+          <div class="contact-label">X / Twitter</div>
+          <div class="contact-handle">@yanaistere</div>
+        </div>
+      </a>
+      <a href="https://github.com/yanaistere" class="contact-card">
+        <div class="contact-icon">💻</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-handle">github.com/yanaistere</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-handle">available on request</div>
+        </div>
+      </div>
+    </div>
+    <div class="streams">
+      <h3 style="font-size:16px; font-weight:600; margin-top:40px; margin-bottom:4px;">Content Streams</h3>
+      <div class="stream-list">
+        <div class="stream-item">
+          <span class="tag">🔴 Build in public</span>
+          Twitter/X threads — raw & technical
+        </div>
+        <div class="stream-item">
+          <span class="tag">💼 Thought leadership</span>
+          LinkedIn — polished, professional
+        </div>
+        <div class="stream-item">
+          <span class="tag">📱 Short-form</span>
+          TikTok & Threads — hook-driven, casual
+        </div>
+        <div class="stream-item">
+          <span class="tag">🎥 Deep dives</span>
+          YouTube — tutorials, case studies
+        </div>
+        <div class="stream-item">
+          <span class="tag">📝 Long-form</span>
+          Medium / Blog — structured, comprehensive
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">© 2026 Yana — ngontech. Built with intention.</div>
+    <div class="footer-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
